@@ -1,5 +1,6 @@
 import express from 'express';
 import authRoutes from './routes/auth.routes.js';
+import adminRoutes from './routes/admin.routes.js'
 import { authenticate } from './middlewares/auth.middleware.js';
 import { authorize } from './middlewares/authorize.middleware.js';
 
@@ -25,6 +26,8 @@ app.get(
 );
 
 app.use('/auth', authRoutes);
+
+app.use('/admin',adminRoutes)
 
 app.use((err, req, res, next) => {
   console.error(err);
