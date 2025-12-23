@@ -4,6 +4,7 @@ import pool from "../db/index.js";
 import { generateRefreshToken } from "../utils/tokens.js";
 import { generateAccessToken } from "../utils/tokens.js";
 
+
 export const register = async (req, res) => {
   const { email, password } = req.body;
 
@@ -33,6 +34,7 @@ export const register = async (req, res) => {
     return res.status(500).json({ message: "Server error" });
   }
 };
+
 
 export const login = async (req, res) => {
   const { email, password } = req.body;
